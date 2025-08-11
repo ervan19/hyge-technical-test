@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --font-manrope: "Manrope", sans-serif;
+}
+
+@theme {
+  --color-primary-black: #101014;
+  --text-6xl: 56px;
+  --leading-170: 170%;
+  --leading-120: 120%;
+  --breakpoint-2xl: 1440;
+  --spacing-30: 120px;
+}
+
+body {
+  font-family: var(--font-manrope);
+}
+
+.swiper {
+  width: 100%;
+  height: 100%;
+  overflow: visible !important;
+}
+
+.swiper-slide {
+  text-align: center;
+  font-size: 18px;
+  /* Center slide text vertically */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.swiper-pagination-bullets {
+  top: 100% !important;
+  margin-top: 12px;
+}
+
+.swiper-pagination-bullet {
+  background-color: black !important;
+}

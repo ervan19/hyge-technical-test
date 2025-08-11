@@ -1,0 +1,50 @@
+"use client";
+import { Badge } from "@/components/Badge/Badge";
+import React, { useState } from "react";
+
+import Image from "next/image";
+import { ServicesList } from "./config";
+import { AccordionItem } from "@/components/Accordion/Accordion";
+
+const ServicesSection = () => {
+  const [accordion, setAccordion] = useState<number>(0);
+  return (
+    <section className="py-30 flex flex-col gap-24">
+      <div className="container mx-auto px-5 space-y-24">
+        <div className="space-y-4">
+          <div className="w-full md:w-6/12 mx-auto flex flex-col gap-2 items-center justify-center">
+            <Badge label="Services" />
+            <h2 className="text-5xl font-medium leading-14">What we do</h2>
+          </div>
+          <p className="text-center w-full md:w-5/12 mx-auto text-lg text-zinc-600">
+            Find out which one of our services fit the needs of your project
+          </p>
+        </div>
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-20 items-center box-border">
+          <div className="w-full h-[850px] min-h-96 aspect-[3/4] relative overflow-hidden rounded-xl grid place-items-center">
+            <Image
+              src={ServicesList[accordion].img_url}
+              alt="Kitchen"
+              fill
+              className="object-cover origin-center"
+              sizes="100vw"
+            />
+          </div>
+          <div className="flex flex-col justify-center gap-5 w-full h-full">
+            {ServicesList.map((item, idx) => (
+              <AccordionItem
+                key={idx}
+                index={idx}
+                activeAccordion={accordion}
+                onClick={() => setAccordion(idx)}
+                {...item}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ServicesSection;
