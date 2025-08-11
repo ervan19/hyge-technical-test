@@ -1,17 +1,31 @@
 "use client";
-import { Badge } from "@/components/Badge/Badge";
-import React, { useState } from "react";
-
 import Image from "next/image";
+import React, { useState } from "react";
+import { Badge } from "@/components/Badge/Badge";
+import { motion } from "motion/react";
+
 import { ServicesList } from "./config";
 import { AccordionItem } from "@/components/Accordion/Accordion";
 
 const ServicesSection = () => {
-  const [accordion, setAccordion] = useState<number>(0);
+  const MotionImage = motion(Image);
+
+  const [accordion, setAccordion] = useState<number | null>(0);
   return (
-    <section className="py-30 flex flex-col gap-24">
+    <section id="services" className="py-30 flex flex-col gap-24">
       <div className="container mx-auto px-5 space-y-24">
-        <div className="space-y-4">
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: -50,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{ duration: 0.4 }}
+          className="space-y-4"
+        >
           <div className="w-full md:w-6/12 mx-auto flex flex-col gap-2 items-center justify-center">
             <Badge label="Services" />
             <h2 className="text-5xl font-medium leading-14">What we do</h2>
@@ -19,14 +33,27 @@ const ServicesSection = () => {
           <p className="text-center w-full md:w-5/12 mx-auto text-lg text-zinc-600">
             Find out which one of our services fit the needs of your project
           </p>
-        </div>
+        </motion.div>
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-20 items-center box-border">
           <div className="w-full h-[850px] min-h-96 aspect-[3/4] relative overflow-hidden rounded-xl grid place-items-center">
-            <Image
-              src={ServicesList[accordion].img_url}
+            <MotionImage
+              initial={{
+                opacity: 0,
+                scale: 1.2,
+              }}
+              whileInView={{
+                opacity: 1,
+                scale: 1,
+              }}
+              transition={{ duration: 0.4 }}
+              src={
+                accordion
+                  ? ServicesList[accordion].img_url
+                  : ServicesList[1].img_url
+              }
               alt="Kitchen"
               fill
-              className="object-cover origin-center"
+              className="object-cover origin-center rounded-xl"
               sizes="100vw"
             />
           </div>
@@ -36,7 +63,9 @@ const ServicesSection = () => {
                 key={idx}
                 index={idx}
                 activeAccordion={accordion}
-                onClick={() => setAccordion(idx)}
+                onClick={() =>
+                  accordion === idx ? setAccordion(null) : setAccordion(idx)
+                }
                 {...item}
               />
             ))}

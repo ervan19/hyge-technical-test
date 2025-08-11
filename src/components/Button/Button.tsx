@@ -9,7 +9,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const Button = ({ children, ...props }: Omit<ButtonProps, "icon">) => {
   return (
     <button
-      className="py-2.5 px-4 w-fit bg-white/10 backdrop-blur-sm flex items-center gap-3 rounded-full font-medium"
+      className="py-2.5 px-4 w-fit bg-white/10 backdrop-blur-sm flex items-center gap-3 rounded-full font-medium cursor-pointer"
       {...props}
     >
       {children}
@@ -28,7 +28,7 @@ const ButtonWithIcon = ({
       className={cn(
         "py-2.5 px-4 w-fit backdrop-blur-sm rounded-full font-medium",
         "flex items-center gap-3",
-        "bg-white/10",
+        "bg-white/10 cursor-pointer",
         rootClassName
       )}
       {...props}

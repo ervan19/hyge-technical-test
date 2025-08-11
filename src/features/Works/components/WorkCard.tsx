@@ -1,8 +1,9 @@
+import Image, { StaticImageData } from "next/image";
+import React from "react";
+import { motion } from "motion/react";
 import { Badge } from "@/components/Badge/Badge";
 import { cn } from "@/utils";
 import { QuotesIcon } from "@phosphor-icons/react";
-import Image, { StaticImageData } from "next/image";
-import React from "react";
 
 interface WorkCardProps {
   img_url: StaticImageData;
@@ -26,9 +27,18 @@ const WorkCard = ({
   color = "gray",
 }: WorkCardProps) => {
   return (
-    <div
+    <motion.div
+      initial={{
+        opacity: 0,
+        y: 200,
+      }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+      }}
+      transition={{ duration: 0.4 }}
       className={cn(
-        "grid shrink-0 w-full xl:grid-cols-2 gap-8",
+        "grid shrink-0 w-full h-full xl:grid-cols-2 gap-8",
         "p-8 rounded-xl",
         color === "gray"
           ? "bg-slate-100 text-primary-black"
@@ -91,7 +101,7 @@ const WorkCard = ({
           <p>{name}</p>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

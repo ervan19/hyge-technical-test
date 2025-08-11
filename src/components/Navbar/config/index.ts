@@ -1,22 +1,22 @@
 export const ListNavigation = [
   {
     name: "About",
-    path: "/",
+    path: "#about",
   },
   {
     name: "Services",
-    path: "/",
+    path: "#services",
   },
   {
     name: "Our Work",
-    path: "/",
+    path: "#our-works",
   },
   {
     name: "FAQs",
-    path: "/",
+    path: "#faqs",
   },
   {
     name: "Contact",
-    path: "/",
+    path: "#contact",
   },
 ];

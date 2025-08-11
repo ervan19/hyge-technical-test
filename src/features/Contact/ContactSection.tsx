@@ -1,4 +1,6 @@
 "use client";
+import React, { FormEvent } from "react";
+import { motion } from "motion/react";
 import { Badge } from "@/components/Badge/Badge";
 import { Button } from "@/components/Button/Button";
 import { Input, TextArea } from "@/components/Input/Input";
@@ -7,16 +9,29 @@ import {
   TiktokLogoIcon,
   XLogoIcon,
 } from "@phosphor-icons/react";
-import React, { FormEvent } from "react";
 
 const ContactSection = () => {
   const handleSubmitForm = (e: FormEvent) => {
     e.preventDefault();
   };
   return (
-    <div className="container mx-auto py-20 2xl:px-30 px-5 bg-primary-black text-white rounded-xl">
+    <section
+      id="contact"
+      className="container mx-auto py-20 2xl:px-30 px-5 bg-primary-black text-white rounded-xl"
+    >
       <div className="w-full grid grid-cols-1 xl:grid-cols-2 gap-16 2xl:gap-[100px]">
-        <div className="flex flex-col gap-12 w-full">
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 100,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{ duration: 0.4 }}
+          className="flex flex-col gap-12 w-full"
+        >
           <div className="space-y-5">
             <Badge label="Contact" theme="dark" />
             <h2 className="text-5xl font-medium leading-14">Get in touch</h2>
@@ -53,8 +68,17 @@ const ContactSection = () => {
               </span>
             </div>
           </div>
-        </div>
-        <form
+        </motion.div>
+        <motion.form
+          initial={{
+            opacity: 0,
+            y: 100,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{ duration: 0.4 }}
           className="w-full h-full bg-white rounded-xl p-5 space-y-5 text-primary-black"
           onSubmit={handleSubmitForm}
         >
@@ -83,9 +107,9 @@ const ContactSection = () => {
           >
             Send Message
           </Button>
-        </form>
+        </motion.form>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -1,7 +1,8 @@
 "use client";
-import { PlusIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import React from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { PlusIcon } from "@phosphor-icons/react";
 
 const AccordionItem = ({
   index,
@@ -16,12 +17,23 @@ const AccordionItem = ({
   icon?: string;
   description: string;
   onClick: () => void;
-  activeAccordion: number;
+  activeAccordion: number | null;
 }) => {
   return (
-    <button
+    <motion.button
+      initial={{
+        opacity: 0,
+      }}
+      whileInView={{
+        opacity: 1,
+      }}
+      transition={{ duration: 0.4, delay: 0.2 * index }}
       className="space-y-5 border-b border-b-zinc-300 text-left cursor-pointer w-full"
-      onClick={onClick}
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        onClick();
+      }}
     >
       <div className="flex justify-between items-center py-5">
         <div className="inline-flex gap-3 items-center">
@@ -38,16 +50,24 @@ const AccordionItem = ({
         </span>
       </div>
 
-      <div
-        className={`overflow-hidden transition-all duration-500 ease-in-out ${
-          activeAccordion === index
-            ? "max-h-40 opacity-100"
-            : "max-h-0 opacity-0"
-        }`}
-      >
-        <p className="pb-5 text-zinc-600 leading-170">{description}</p>
-      </div>
-    </button>
+      <AnimatePresence>
+        {activeAccordion === index && (
+          <div
+            className={`overflow-hidden transition-all duration-500 ease-in-out`}
+          >
+            <motion.p
+              key={index} // forces re-mount when open
+              initial={{ opacity: 0, x: -100 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4 }}
+              className="pb-5 text-zinc-600 leading-170"
+            >
+              {description}
+            </motion.p>
+          </div>
+        )}
+      </AnimatePresence>
+    </motion.button>
   );
 };
 

@@ -1,17 +1,29 @@
 "use client";
 import React from "react";
-import TestimonialsCard from "./components/TestimonialsCard";
-import { Badge } from "@/components/Badge/Badge";
-import { TestimonialsList } from "./config";
-import Marquee from "react-fast-marquee";
+import { motion } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
+import { Badge } from "@/components/Badge/Badge";
+import { TestimonialsList } from "./config";
+import TestimonialsCard from "./components/TestimonialsCard";
+import Marquee from "react-fast-marquee";
 
 const TestimonialSection = () => {
   return (
-    <section className="py-30 flex flex-col gap-24">
+    <section id="testimonials" className="py-30 flex flex-col gap-24">
       <div className="container mx-auto px-5 space-y-24">
-        <div className="space-y-4">
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: -50,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{ duration: 0.4 }}
+          className="space-y-4"
+        >
           <div className="w-full md:w-6/12 mx-auto flex flex-col gap-2 items-center justify-center">
             <Badge label="Testimonials" />
             <h2 className="text-5xl font-medium leading-14 text-center">
@@ -22,7 +34,7 @@ const TestimonialSection = () => {
             Hear from our happy clients about their experience working with
             Refit and the quality of our craftsmanship.
           </p>
-        </div>
+        </motion.div>
       </div>
 
       <div className="relative lg:hidden">
@@ -48,13 +60,13 @@ const TestimonialSection = () => {
       <div className="space-y-10 lg:block hidden">
         <Marquee className="flex gap-3" autoFill speed={50}>
           {TestimonialsList.map((item, idx) => (
-            <TestimonialsCard key={idx} {...item} />
+            <TestimonialsCard key={idx} highlight={idx % 2 === 0} {...item} />
           ))}
         </Marquee>
 
         <Marquee autoFill direction="right" speed={50}>
           {TestimonialsList.map((item, idx) => (
-            <TestimonialsCard key={idx} {...item} />
+            <TestimonialsCard key={idx} highlight={idx % 2 === 0} {...item} />
           ))}
         </Marquee>
       </div>
