@@ -35,7 +35,7 @@ const ServicesSection = () => {
           </p>
         </motion.div>
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-20 items-center box-border">
-          <div className="w-full h-[850px] min-h-96 aspect-[3/4] relative overflow-hidden rounded-xl grid place-items-center">
+          <div className="w-full h-[850px] min-h-96 aspect-square xl:aspect-[3/4] relative overflow-hidden rounded-xl grid place-items-center">
             <MotionImage
               initial={{
                 opacity: 0,

@@ -24,7 +24,7 @@ const HeroSection = () => {
       ref={ref}
       className="bg-primary-black text-white py-10 pt-32 2xl:pt-8 w-full"
     >
-      <div className="container mx-auto relative w-full aspect-video 2xl:max-h-max grid 2xl:grid-cols-2">
+      <div className="container mx-auto relative w-full aspect-video px-5  2xl:max-h-max grid 2xl:grid-cols-2">
         <div className="w-full z-10 flex flex-col lg:h-full h-full 2xl:justify-center justify-end  gap-8 py-10 px-5 2xl:bg-transparent bg-black/70">
           <motion.div
             initial={{
@@ -51,7 +51,7 @@ const HeroSection = () => {
                     duration: 0.4,
                     delay: idx * 0.1, // delay each word
                   }}
-                  className="text-6xl leading-120 flex items-center capitalize"
+                  className="lg:text-6xl text-[40px] leading-120 flex items-center capitalize"
                 >
                   {item}
                 </motion.h1>
@@ -87,7 +87,7 @@ const HeroSection = () => {
             Work with us
           </MotionButtonIcon>
         </div>
-        <div className="absolute 2xl:static top-0 left-0 right-0 w-full h-full -z-0 flex">
+        <div className="absolute 2xl:static top-0 left-0 right-0 w-full h-full -z-0 flex px-5">
           <div className="w-full h-full relative">
             <div className="relative w-full h-full rounded-2xl overflow-hidden -z-0">
               <MotionImage

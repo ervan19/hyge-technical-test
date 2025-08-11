@@ -29,7 +29,7 @@ const AboutSection = () => {
           className="space-y-2"
         >
           <Badge label="About us" />
-          <h2 className="text-5xl font-medium leading-14 w-4/12">
+          <h2 className="lg:text-5xl text-[40px] font-medium leading-14 w-4/12">
             Home Improvement Specialists
           </h2>
         </motion.div>
